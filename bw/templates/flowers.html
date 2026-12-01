@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowers for my sweet chiku</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 8% 20%, rgba(167, 134, 219, 0.30) 0%, transparent 45%),
+        radial-gradient(circle at 92% 80%, rgba(154, 122, 209, 0.24) 0%, transparent 48%),
+        linear-gradient(165deg, #faf8fc 0%, #f5f2f9 52%, #efeaf5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: #232029;
+    position: relative;
+    padding-bottom: 120px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-top: 28px;
+    padding: 0 16px;
+    z-index: 5;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(40px, 6.2vw, 72px);
+    font-weight: 700;
+    color: #241b35;
+    line-height: 1.08;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.12);
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3.8vw, 40px);
+    font-weight: 700;
+    color: #1d1a22;
+    margin-top: 8px;
+    letter-spacing: 0.4px;
+}
+
+.instruction {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(19px, 2.3vw, 24px);
+    color: #6b6478;
+    margin-top: 2px;
+}
+
+/* 8 Flowers Grid */
+.grid-container {
+    width: min(94vw, 940px);
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    z-index: 5;
+}
+
+.flower-card {
+    background: #ffffff;
+    border: 1.8px solid rgba(173, 152, 206, 0.35);
+    border-radius: 18px;
+    padding: 14px 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(88, 68, 118, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+}
+
+.flower-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(88, 68, 118, 0.14);
+}
+
+.flower-card.selected {
+    border-color: #7d57bd;
+    box-shadow: 0 8px 22px rgba(125, 87, 189, 0.25);
+}
+
+.count-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #7d57bd;
+    color: #ffffff;
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(125, 87, 189, 0.35);
+}
+
+.flower-card.selected .count-badge {
+    display: flex;
+}
+
+.flower-photo-frame {
+    width: clamp(98px, 12.5vw, 134px);
+    height: clamp(98px, 12.5vw, 134px);
+    border-radius: 14px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.flower-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.flower-name {
+    margin-top: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2f2938;
+}
+
+/* Bottom Bunch Bar */
+.bottom-bar {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94vw, 780px);
+    min-height: 64px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid #d4c6ea;
+    padding: 8px 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 28px rgba(78, 58, 108, 0.18);
+    z-index: 20;
+}
+
+.bunch-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 36px;
+    flex: 1;
+}
+
+.bunch-mini {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #dfd3f2;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.bunch-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.bunch-placeholder {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: #7c748a;
+}
+
+.right-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.status-pill {
+    background: #f1ebf9;
+    color: #4f3875;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.next-btn {
+    padding: 8px 22px;
+    border-radius: 999px;
+    border: none;
+    background: #b8a3dc;
+    color: #ffffff;
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: not-allowed;
+    opacity: 0.65;
+    transition: all 0.2s ease;
+}
+
+.next-btn.ready {
+    background: #7750b8;
+    opacity: 1;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(119, 80, 184, 0.35);
+}
+
+.next-btn.ready:hover {
+    transform: translateY(-1px);
+    background: #6741a8;
+}
+
+/* Bouquet Stage View */
+.bouquet-stage {
+    display: none;
+    width: min(94vw, 1020px);
+    margin-top: 24px;
+    gap: 32px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    z-index: 10;
+}
+
+.bouquet-panel {
+    flex: 1 1 380px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bouquet-photo-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 490px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1.5px solid #e2d6f4;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 14px 28px rgba(55, 42, 72, 0.16);
+}
+
+.bouquet-photo-box img.custom-bouquet-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    display: none;
+}
+
+.bouquet-photo-box img.custom-bouquet-img.loaded {
+    display: block;
+}
+
+.bouquet-fallback-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bouquet-photo-box img.custom-bouquet-img.loaded + .bouquet-fallback-visual {
+    display: none;
+}
+
+.bouquet-flowers-cluster {
+    position: relative;
+    width: 320px;
+    height: 255px;
+    margin-bottom: 132px;
+    z-index: 4;
+}
+
+.bouquet-flower-item {
+    position: absolute;
+    width: 112px;
+    height: 112px;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 6px 10px rgba(35, 25, 45, 0.22));
+}
+
+.bouquet-flower-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.bouquet-wrap-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.side-note-panel {
+    flex: 1 1 360px;
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #dfd3f2;
+    border-radius: 22px;
+    padding: 28px 26px;
+    box-shadow: 0 10px 26px rgba(82, 62, 112, 0.1);
+}
+
+.side-note-box {
+    min-height: 250px;
+    border-radius: 16px;
+    background: #fcfbfe;
+    border: 1.5px dashed #cbbbe6;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #241b35;
+    text-align: center;
+}
+
+.note-heading {
+    font-size: clamp(28px, 3.6vw, 38px);
+    line-height: 1.15;
+    color: #241b35;
+}
+
+.note-body {
+    font-size: clamp(22px, 2.7vw, 29px);
+    line-height: 1.32;
+    color: #2b223b;
+}
+
+.note-hand {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    color: #241b35;
+    margin-top: 2px;
+}
+
+.chalo-status {
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20px;
+    color: #6b45a8;
+    min-height: 26px;
+    text-align: center;
+}
+
+.action-row {
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.secondary-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #8a68c4;
+    background: transparent;
+    color: #5d3d94;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+    background: #f3ecfc;
+}
+
+.chalo-btn {
+    padding: 10px 28px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #8459cc 0%, #6439ad 100%);
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(100, 57, 173, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.chalo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(100, 57, 173, 0.42);
+}
+
+.chalo-btn:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .bottom-bar {
+        border-radius: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header" id="pageHeader">
+    <h1 class="main-title">Flowers for my sweet chiku</h1>
+    <h2 class="subtitle">Pick 6 to 10 flowers</h2>
+    <p class="instruction">Tap a flower to add it to your bouquet; tap a flower in your bunch to remove it.</p>
+</header>
+
+<main class="grid-container" id="flowerGrid"></main>
+
+<div class="bottom-bar" id="bottomBar">
+    <div class="bunch-preview" id="bunchPreview">
+        <span class="bunch-placeholder">Your bouquet bunch will appear here...</span>
+    </div>
+    <div class="right-controls">
+        <span class="status-pill" id="statusPill">0 / 6–10 selected</span>
+        <button class="next-btn" id="nextBtn" onclick="openBouquetStage()">Next →</button>
+    </div>
+</div>
+
+<section class="bouquet-stage" id="bouquetStage">
+    <div class="bouquet-panel">
+        <div class="bouquet-photo-box">
+            <img
+                id="customBouquetImg"
+                class="custom-bouquet-img"
+                src="/assets/images/bouquet.png"
+                alt="Special Bouquet"
+                onload="this.classList.add('loaded')"
+                onerror="tryJpgBouquet(this)"
+            >
+
+            <div class="bouquet-fallback-visual">
+                <div class="bouquet-flowers-cluster" id="bouquetFlowersCluster"></div>
+
+                <svg class="bouquet-wrap-svg" viewBox="0 0 410 490">
+                    <defs>
+                        <linearGradient id="wrapLeft" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#8da78b"/>
+                            <stop offset="100%" stop-color="#587357"/>
+                        </linearGradient>
+                        <linearGradient id="wrapRight" x1="1" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7b9679"/>
+                            <stop offset="100%" stop-color="#455e44"/>
+                        </linearGradient>
+                        <linearGradient id="wrapCenter" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#dce5d6"/>
+                            <stop offset="65%" stop-color="#bacab3"/>
+                            <stop offset="100%" stop-color="#96a88e"/>
+                        </linearGradient>
+                        <linearGradient id="bowSilk" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fffaf3"/>
+                            <stop offset="100%" stop-color="#e3d3be"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M95 235 C52 165 62 102 102 82 C120 128 118 184 95 235 Z" fill="#4f754e"/>
+                    <path d="M315 235 C358 165 348 102 308 82 C290 128 292 184 315 235 Z" fill="#4f754e"/>
+                    <path d="M145 180 C108 108 130 58 162 52 C172 96 168 140 145 180 Z" fill="#426341"/>
+                    <path d="M265 180 C302 108 280 58 248 52 C238 96 242 140 265 180 Z" fill="#426341"/>
+
+                    <polygon points="150,255 72,222 135,442 205,472" fill="url(#wrapLeft)"/>
+                    <polygon points="260,255 338,222 275,442 205,472" fill="url(#wrapRight)"/>
+
+                    <path d="M122 278 L205 316 L288 278 L268 446 Q205 478 142 446 Z" fill="url(#wrapCenter)" stroke="#a3b59c" stroke-width="1.5"/>
+                    <path d="M122 278 L205 316 L205 474 L142 446 Z" fill="rgba(255,255,255,0.16)"/>
+
+                    <path d="M164 394 Q205 412 246 394 L250 410 Q205 428 160 410 Z" fill="url(#bowSilk)" stroke="#cfc0ad" stroke-width="1.2"/>
+                    <path d="M205 404 C174 374 146 390 163 412 C177 424 194 414 205 404 Z" fill="url(#bowSilk)" stroke="#cfc0ad" stroke-width="1.2"/>
+                    <path d="M205 404 C236 374 264 390 247 412 C233 424 216 414 205 404 Z" fill="url(#bowSilk)" stroke="#cfc0ad" stroke-width="1.2"/>
+                    <path d="M197 412 L182 450 L194 445 L203 456 L207 414 Z" fill="#ede0d0"/>
+                    <path d="M213 412 L228 450 L216 445 L207 456 L203 414 Z" fill="#dfd0be"/>
+                    <rect x="197" y="397" width="16" height="16" rx="5" fill="#f7efe4" stroke="#c8b8a4" stroke-width="1.2"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="side-note-panel">
+        <div class="side-note-box" id="sideNoteBox">
+            <div class="note-heading">Happy Birthday gudde ☺️</div>
+            <div class="note-body">
+                Ye phool mere pyare se bachhe ke liye 🥰 i wish ki mera bachha en phool ki trh hamesha hasta khelta rhega ☺️ chalo ab enko rakho or mere sath aage chalo
+            </div>
+            <div class="note-hand">Hath do apna 🫴</div>
+        </div>
+        <div class="chalo-status" id="chaloStatus"></div>
+        <div class="action-row">
+            <button class="secondary-btn" onclick="backToSelection()">← Pick Again</button>
+            <button class="chalo-btn" id="chaloBtn" onclick="onChaloClick()">chalo</button>
+        </div>
+    </div>
+</section>
+
+<script>
+const FLOWERS = [
+    { id: 'peony', name: 'Peony', img: '/assets/flowers/peony.png' },
+    { id: 'sunflower', name: 'Sunflower', img: '/assets/flowers/sunflower.png' },
+    { id: 'tulip', name: 'Tulip', img: '/assets/flowers/tulip.png' },
+    { id: 'daisy', name: 'Daisy', img: '/assets/flowers/daisy.png' },
+    { id: 'lily', name: 'Lily', img: '/assets/flowers/lily.png' },
+    { id: 'ranunculus', name: 'Ranunculus', img: '/assets/flowers/ranunculus.png' },
+    { id: 'dahlia', name: 'Dahlia', img: '/assets/flowers/dahlia.png' },
+    { id: 'hibiscus', name: 'Hibiscus', img: '/assets/flowers/hibiscus.png' }
+];
+
+let selectedList = [];
+
+function tryJpgBouquet(imgEl) {
+    if (!imgEl.dataset.triedJpg) {
+        imgEl.dataset.triedJpg = '1';
+        imgEl.src = '/assets/images/bouquet.jpg';
+    } else {
+        imgEl.classList.remove('loaded');
+    }
+}
+
+function renderFlowers() {
+    const grid = document.getElementById('flowerGrid');
+    grid.innerHTML = FLOWERS.map(f => `
+        <div class="flower-card" id="card-${f.id}" onclick="addFlower('${f.id}')">
+            <span class="count-badge" id="badge-${f.id}">0</span>
+            <div class="flower-photo-frame">
+                <img src="${f.img}" alt="${f.name}">
+            </div>
+            <span class="flower-name">${f.name}</span>
+        </div>
+    `).join('');
+}
+
+function addFlower(id) {
+    if (selectedList.length >= 10) {
+        alert("Aap maximum 10 flowers hi select kar sakte hain 🌸");
+        return;
+    }
+    const flower = FLOWERS.find(item => item.id === id);
+    if (!flower) return;
+    selectedList.push(flower);
+    updateUI();
+}
+
+function removeFlowerAt(idx) {
+    selectedList.splice(idx, 1);
+    updateUI();
+}
+
+function updateUI() {
+    const counts = {};
+    selectedList.forEach(item => {
+        counts[item.id] = (counts[item.id] || 0) + 1;
+    });
+
+    FLOWERS.forEach(item => {
+        const card = document.getElementById(`card-${item.id}`);
+        const badge = document.getElementById(`badge-${item.id}`);
+        const c = counts[item.id] || 0;
+        if (c > 0) {
+            card.classList.add('selected');
+            badge.textContent = c;
+        } else {
+            card.classList.remove('selected');
+            badge.textContent = '0';
+        }
+    });
+
+    const preview = document.getElementById('bunchPreview');
+    if (selectedList.length === 0) {
+        preview.innerHTML = `<span class="bunch-placeholder">Your bouquet bunch will appear here...</span>`;
+    } else {
+        preview.innerHTML = selectedList.map((item, idx) => `
+            <span class="bunch-mini" title="Tap to remove ${item.name}" onclick="removeFlowerAt(${idx})">
+                <img src="${item.img}" alt="${item.name}">
+            </span>
+        `).join('');
+    }
+
+    const count = selectedList.length;
+    const pill = document.getElementById('statusPill');
+    const nextBtn = document.getElementById('nextBtn');
+
+    if (count < 6) {
+        pill.textContent = `${count} / 6–10 selected (${6 - count} more needed)`;
+        nextBtn.classList.remove('ready');
+    } else {
+        pill.textContent = `${count} / 10 selected ✨`;
+        nextBtn.classList.add('ready');
+    }
+}
+
+function openBouquetStage() {
+    if (selectedList.length < 6) return;
+
+    document.getElementById('flowerGrid').style.display = 'none';
+    document.getElementById('bottomBar').style.display = 'none';
+    document.getElementById('pageHeader').innerHTML = `
+        <h1 class="main-title">Flowers for my sweet chiku</h1>
+        <p class="instruction" style="font-size:24px; margin-top:6px;">A special bouquet crafted with love 💐</p>
+    `;
+
+    const cluster = document.getElementById('bouquetFlowersCluster');
+    const coords = [
+        { x: 84,  y: 158, rot: -16, z: 2 },
+        { x: 236, y: 158, rot: 16,  z: 2 },
+        { x: 120, y: 100, rot: -10, z: 3 },
+        { x: 200, y: 100, rot: 10,  z: 3 },
+        { x: 160, y: 74,  rot: 0,   z: 4 },
+        { x: 118, y: 178, rot: -8,  z: 5 },
+        { x: 202, y: 178, rot: 8,   z: 5 },
+        { x: 160, y: 134, rot: 2,   z: 6 },
+        { x: 142, y: 198, rot: -4,  z: 7 },
+        { x: 178, y: 198, rot: 4,   z: 7 }
+    ];
+
+    cluster.innerHTML = selectedList.slice(0, coords.length).map((item, i) => {
+        const c = coords[i];
+        return `
+            <div class="bouquet-flower-item" style="left:${c.x}px; top:${c.y}px; z-index:${c.z}; transform:translate(-50%, -50%) rotate(${c.rot}deg);">
+                <img src="${item.img}" alt="${item.name}">
+            </div>
+        `;
+    }).join('');
+
+    document.getElementById('chaloStatus').textContent = '';
+    document.getElementById('bouquetStage').style.display = 'flex';
+}
+
+function backToSelection() {
+    document.getElementById('bouquetStage').style.display = 'none';
+    document.getElementById('flowerGrid').style.display = 'grid';
+    document.getElementById('bottomBar').style.display = 'flex';
+    document.getElementById('pageHeader').innerHTML = `
+        <h1 class="main-title">Flowers for my sweet chiku</h1>
+        <h2 class="subtitle">Pick 6 to 10 flowers</h2>
+        <p class="instruction">Tap a flower to add it to your bouquet; tap a flower in your bunch to remove it.</p>
+    `;
+}
+
+function onChaloClick() {
+    const statusEl = document.getElementById('chaloStatus');
+    statusEl.textContent = 'Chalo, saath chalte hain... 💜';
+}
+
+renderFlowers();
+</script>
+
+</body>
+</html>
