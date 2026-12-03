@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Promises For You 💜</title>
+<title>Promises For My Bachha 💜</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,176 +21,230 @@ body {
     width: 100%;
     overflow-x: hidden;
     background:
-        radial-gradient(circle at 10% 18%, rgba(167, 134, 219, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 90% 82%, rgba(154, 122, 209, 0.28) 0%, transparent 48%),
-        linear-gradient(165deg, #f7f4fa 0%, #f2edf8 52%, #ebe4f4 100%);
+        radial-gradient(circle at 8% 20%, rgba(167, 134, 219, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 92% 80%, rgba(154, 122, 209, 0.26) 0%, transparent 48%),
+        linear-gradient(165deg, #faf8fc 0%, #f5f2f9 52%, #efeaf5 100%);
     font-family: 'Cormorant Garamond', serif;
     color: #241b35;
-    padding: 36px 18px 64px;
+    padding: 34px 18px 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.header {
+.top-header {
     text-align: center;
     max-width: 720px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
-.script-title {
+.script-heading {
     font-family: 'Alex Brush', cursive;
-    font-size: clamp(56px, 10vw, 104px);
+    font-size: clamp(58px, 10vw, 108px);
     font-weight: 400;
-    line-height: 1;
-    color: #2c213d;
-    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.1);
+    line-height: 0.98;
+    color: #241b35;
+    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.12);
 }
 
-.subtitle {
+.sub-note {
     margin-top: 8px;
-    font-family: 'Caveat', cursive;
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 600;
-    color: #5b467a;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(21px, 3vw, 29px);
+    font-weight: 700;
+    color: #4b386b;
 }
 
-.promises-list {
-    width: min(94vw, 680px);
+.hint-text {
+    margin-top: 4px;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(19px, 2.4vw, 24px);
+    color: #6b6478;
+}
+
+.cards-wrap {
+    width: min(94vw, 660px);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
 }
 
-.promise-card {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1.5px solid #d7c7ee;
+.card-item {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.6px solid rgba(173, 152, 206, 0.45);
     border-radius: 22px;
-    padding: 22px 24px;
-    box-shadow: 0 8px 22px rgba(88, 68, 118, 0.09);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 20px 22px;
+    box-shadow: 0 8px 20px rgba(88, 68, 118, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
 }
 
-.promise-card:hover {
+.card-item:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(88, 68, 118, 0.14);
+    box-shadow: 0 11px 24px rgba(88, 68, 118, 0.14);
 }
 
-.promise-tag {
-    display: inline-block;
-    background: #efe7fa;
-    color: #5e3d91;
-    font-family: 'Caveat', cursive;
-    font-size: 19px;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 999px;
+.card-item.accepted {
+    border-color: #7d57bd;
+    background: #fcfaff;
+    box-shadow: 0 10px 24px rgba(125, 87, 189, 0.18);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     margin-bottom: 8px;
 }
 
-.promise-title {
+.pill-badge {
+    background: #f1ebf9;
+    color: #4f3875;
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 3px 13px;
+    border-radius: 999px;
+}
+
+.seal-status {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    font-weight: 700;
+    color: #7d57bd;
+}
+
+.card-title {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(24px, 3.4vw, 32px);
+    font-size: clamp(23px, 3.2vw, 31px);
     font-weight: 700;
     color: #241b35;
     margin-bottom: 6px;
 }
 
-.promise-text {
-    font-family: 'Caveat', cursive;
-    font-size: clamp(21px, 2.8vw, 26px);
+.card-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.7vw, 26px);
+    font-weight: 600;
     line-height: 1.35;
-    color: #3d334d;
+    color: #2b223b;
 }
 
-.actions-box {
-    margin-top: 32px;
-    width: min(94vw, 680px);
+.footer-actions {
+    margin-top: 28px;
+    width: min(94vw, 660px);
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
     justify-content: center;
     align-items: center;
 }
 
-.btn-primary {
-    padding: 11px 28px;
+.btn-back {
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1.5px solid #8a68c4;
+    background: transparent;
+    color: #5d3d94;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+    background: #f3ecfc;
+}
+
+.btn-go {
+    padding: 10px 28px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(135deg, #8459cc 0%, #6439ad 100%);
     color: #ffffff;
-    font-family: 'Caveat', cursive;
-    font-size: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 23px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(100, 57, 173, 0.3);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 6px 18px rgba(100, 57, 173, 0.32);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary:hover {
+.btn-go:hover {
     transform: translateY(-2px);
-    box-shadow: 0 9px 22px rgba(100, 57, 173, 0.4);
-}
-
-.btn-secondary {
-    padding: 10px 22px;
-    border-radius: 999px;
-    border: 1.6px solid #7d57bd;
-    background: rgba(255, 255, 255, 0.85);
-    color: #56358c;
-    font-family: 'Caveat', cursive;
-    font-size: 22px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.18s ease, transform 0.18s ease;
-}
-
-.btn-secondary:hover {
-    background: #f2ebfc;
-    transform: translateY(-1px);
+    box-shadow: 0 9px 22px rgba(100, 57, 173, 0.42);
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-    <h1 class="script-title">My Promises</h1>
-    <p class="subtitle">Mere pyare se bachhe ke liye kuch chhote-chhote vaade 💜</p>
+<header class="top-header">
+    <h1 class="script-heading">Promises For You</h1>
+    <p class="sub-note">Chalo, saath chalte hain... aur yeh vaade hamesha yaad rakhenge 💜</p>
+    <p class="hint-text">Tap each promise card to seal it with love.</p>
 </header>
 
-<main class="promises-list">
-    <article class="promise-card">
-        <span class="promise-tag">Promise 01</span>
-        <h2 class="promise-title">Hamesha Saath Rehne Ka Vaada</h2>
-        <p class="promise-text">
-            Chahe din achha ho ya thoda mushkil, main hamesha aapke saath khada rahunga aur kabhi akela mehsoos nahi hone dunga ☺️
+<main class="cards-wrap">
+    <div class="card-item" onclick="toggleSeal(this, 1)">
+        <div class="card-top">
+            <span class="pill-badge">Promise 1</span>
+            <span class="seal-status" id="seal-1">Tap to accept</span>
+        </div>
+        <h2 class="card-title">Hamesha Saath Rehne Ka Vaada</h2>
+        <p class="card-msg">
+            Chahe waqt kaisa bhi ho, main hamesha aapke saath khada rahunga aur kabhi akela mehsoos nahi hone dunga ☺️
         </p>
-    </article>
+    </div>
 
-    <article class="promise-card">
-        <span class="promise-tag">Promise 02</span>
-        <h2 class="promise-title">Muskaan Barkarar Rakhne Ka Vaada</h2>
-        <p class="promise-text">
-            Poori koshish rahegi ki aapki yeh pyari si hasi hamesha aise hi bani rahe, bilkul un khile hue phoolon ki tarah 🌸
+    <div class="card-item" onclick="toggleSeal(this, 2)">
+        <div class="card-top">
+            <span class="pill-badge">Promise 2</span>
+            <span class="seal-status" id="seal-2">Tap to accept</span>
+        </div>
+        <h2 class="card-title">Pyari Muskaan Ka Vaada</h2>
+        <p class="card-msg">
+            Meri poori koshish rahegi ki aapki yeh pyari si hasi aur bachpana hamesha aise hi khilta rahe 🌸
         </p>
-    </article>
+    </div>
 
-    <article class="promise-card">
-        <span class="promise-tag">Promise 03</span>
-        <h2 class="promise-title">Sunkar Samajhne Aur Sambhalne Ka Vaada</h2>
-        <p class="promise-text">
-            Aapki har baat dhyan se sununga, samjhunga, aur har kadam par pyaar aur respect ke saath saath chalunga ✨
+    <div class="card-item" onclick="toggleSeal(this, 3)">
+        <div class="card-top">
+            <span class="pill-badge">Promise 3</span>
+            <span class="seal-status" id="seal-3">Tap to accept</span>
+        </div>
+        <h2 class="card-title">Sunkar Samajhne Ka Vaada</h2>
+        <p class="card-msg">
+            Aapki har baat dhyan se sununga, samjhunga, aur har kadam par aapka haath thaame rakhunga 🫴💜
         </p>
-    </article>
+    </div>
 </main>
 
-<div class="actions-box">
-    <button class="btn-secondary" onclick="window.location.href='/next'">← Back to Flowers</button>
-    <button class="btn-primary" onclick="window.location.href='/cake-surprise'">Cake Surprise →</button>
-    <button class="btn-secondary" onclick="window.location.href='/birthday-note'">Birthday Note 💌</button>
+<div class="footer-actions">
+    <button class="btn-back" onclick="window.location.href='/next'">← Flowers</button>
+    <button class="btn-go" onclick="window.location.href='/cake-surprise'">Aage Chalo →</button>
+    <button class="btn-back" onclick="window.location.href='/birthday-note'">Birthday Note</button>
 </div>
+
+<script>
+function toggleSeal(cardEl, num) {
+    cardEl.classList.toggle('accepted');
+    const statusEl = document.getElementById(`seal-${num}`);
+    if (cardEl.classList.contains('accepted')) {
+        statusEl.textContent = 'Accepted 💜';
+    } else {
+        statusEl.textContent = 'Tap to accept';
+    }
+}
+</script>
 
 </body>
 </html>
