@@ -17,6 +17,11 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/next")
+def next_page():
+    return render_template("flowers.html")
+
+
 @app.route("/assets/<path:filename>")
 def custom_assets(filename):
     return send_from_directory(os.path.join(PROJECT_ROOT, "assets"), filename)
