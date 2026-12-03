@@ -1,1 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Promises For You 💜</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 10% 18%, rgba(167, 134, 219, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 90% 82%, rgba(154, 122, 209, 0.28) 0%, transparent 48%),
+        linear-gradient(165deg, #f7f4fa 0%, #f2edf8 52%, #ebe4f4 100%);
+    font-family: 'Cormorant Garamond', serif;
+    color: #241b35;
+    padding: 36px 18px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header {
+    text-align: center;
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+.script-title {
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(56px, 10vw, 104px);
+    font-weight: 400;
+    line-height: 1;
+    color: #2c213d;
+    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.1);
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    color: #5b467a;
+}
+
+.promises-list {
+    width: min(94vw, 680px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.promise-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #d7c7ee;
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 22px rgba(88, 68, 118, 0.09);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.promise-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(88, 68, 118, 0.14);
+}
+
+.promise-tag {
+    display: inline-block;
+    background: #efe7fa;
+    color: #5e3d91;
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.promise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3.4vw, 32px);
+    font-weight: 700;
+    color: #241b35;
+    margin-bottom: 6px;
+}
+
+.promise-text {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(21px, 2.8vw, 26px);
+    line-height: 1.35;
+    color: #3d334d;
+}
+
+.actions-box {
+    margin-top: 32px;
+    width: min(94vw, 680px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary {
+    padding: 11px 28px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #8459cc 0%, #6439ad 100%);
+    color: #ffffff;
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(100, 57, 173, 0.3);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(100, 57, 173, 0.4);
+}
+
+.btn-secondary {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1.6px solid #7d57bd;
+    background: rgba(255, 255, 255, 0.85);
+    color: #56358c;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-secondary:hover {
+    background: #f2ebfc;
+    transform: translateY(-1px);
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1 class="script-title">My Promises</h1>
+    <p class="subtitle">Mere pyare se bachhe ke liye kuch chhote-chhote vaade 💜</p>
+</header>
+
+<main class="promises-list">
+    <article class="promise-card">
+        <span class="promise-tag">Promise 01</span>
+        <h2 class="promise-title">Hamesha Saath Rehne Ka Vaada</h2>
+        <p class="promise-text">
+            Chahe din achha ho ya thoda mushkil, main hamesha aapke saath khada rahunga aur kabhi akela mehsoos nahi hone dunga ☺️
+        </p>
+    </article>
+
+    <article class="promise-card">
+        <span class="promise-tag">Promise 02</span>
+        <h2 class="promise-title">Muskaan Barkarar Rakhne Ka Vaada</h2>
+        <p class="promise-text">
+            Poori koshish rahegi ki aapki yeh pyari si hasi hamesha aise hi bani rahe, bilkul un khile hue phoolon ki tarah 🌸
+        </p>
+    </article>
+
+    <article class="promise-card">
+        <span class="promise-tag">Promise 03</span>
+        <h2 class="promise-title">Sunkar Samajhne Aur Sambhalne Ka Vaada</h2>
+        <p class="promise-text">
+            Aapki har baat dhyan se sununga, samjhunga, aur har kadam par pyaar aur respect ke saath saath chalunga ✨
+        </p>
+    </article>
+</main>
+
+<div class="actions-box">
+    <button class="btn-secondary" onclick="window.location.href='/next'">← Back to Flowers</button>
+    <button class="btn-primary" onclick="window.location.href='/cake-surprise'">Cake Surprise →</button>
+    <button class="btn-secondary" onclick="window.location.href='/birthday-note'">Birthday Note 💌</button>
+</div>
+
+</body>
+</html>
