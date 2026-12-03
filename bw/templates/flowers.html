@@ -710,6 +710,9 @@ function backToSelection() {
 function onChaloClick() {
     const statusEl = document.getElementById('chaloStatus');
     statusEl.textContent = 'Chalo, saath chalte hain... 💜';
+    setTimeout(() => {
+        window.location.href = '/promises';
+    }, 500);
 }
 
 renderFlowers();
