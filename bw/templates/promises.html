@@ -1,250 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Promises For My Bachha 💜</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Promises to You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+        body {
+            background-color: #fcf8f2;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 20px;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        /* Falling background layer */
+        .falling-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
 
-body {
-    min-height: 100vh;
-    width: 100%;
-    overflow-x: hidden;
-    background:
-        radial-gradient(circle at 8% 20%, rgba(167, 134, 219, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 92% 80%, rgba(154, 122, 209, 0.26) 0%, transparent 48%),
-        linear-gradient(165deg, #faf8fc 0%, #f5f2f9 52%, #efeaf5 100%);
-    font-family: 'Cormorant Garamond', serif;
-    color: #241b35;
-    padding: 34px 18px 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fallDown;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
 
-.top-header {
-    text-align: center;
-    max-width: 720px;
-    margin-bottom: 24px;
-}
+        .falling-star {
+            color: #e62e3d;
+            text-shadow: 0 4px 10px rgba(230, 46, 61, 0.25);
+        }
 
-.script-heading {
-    font-family: 'Alex Brush', cursive;
-    font-size: clamp(58px, 10vw, 108px);
-    font-weight: 400;
-    line-height: 0.98;
-    color: #241b35;
-    text-shadow: 0 2px 10px rgba(80, 62, 108, 0.12);
-}
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.92;
+            }
+            88% {
+                opacity: 0.92;
+            }
+            100% {
+                transform: translateY(110vh) translateX(28px) rotate(360deg);
+                opacity: 0;
+            }
+        }
 
-.sub-note {
-    margin-top: 8px;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(21px, 3vw, 29px);
-    font-weight: 700;
-    color: #4b386b;
-}
+        .content-wrapper {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 920px;
+        }
 
-.hint-text {
-    margin-top: 4px;
-    font-family: 'Caveat', cursive;
-    font-size: clamp(19px, 2.4vw, 24px);
-    color: #6b6478;
-}
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #2b2b2b;
+            text-align: center;
+            margin-bottom: 4px;
+        }
 
-.cards-wrap {
-    width: min(94vw, 660px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
+        .subtitle {
+            font-size: 1rem;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 48px;
+            text-align: center;
+        }
 
-.card-item {
-    background: rgba(255, 255, 255, 0.94);
-    border: 1.6px solid rgba(173, 152, 206, 0.45);
-    border-radius: 22px;
-    padding: 20px 22px;
-    box-shadow: 0 8px 20px rgba(88, 68, 118, 0.08);
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    position: relative;
-}
+        .promises-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 52px;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 12px 0 24px;
+        }
 
-.card-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 11px 24px rgba(88, 68, 118, 0.14);
-}
+        .promise-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background: transparent;
+            border: none;
+        }
 
-.card-item.accepted {
-    border-color: #7d57bd;
-    background: #fcfaff;
-    box-shadow: 0 10px 24px rgba(125, 87, 189, 0.18);
-}
+        .promise-card.pos-up {
+            transform: translateY(-24px);
+        }
 
-.card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-}
+        .promise-card.pos-down {
+            transform: translateY(26px);
+        }
 
-.pill-badge {
-    background: #f1ebf9;
-    color: #4f3875;
-    font-family: 'Caveat', cursive;
-    font-size: 19px;
-    font-weight: 700;
-    padding: 3px 13px;
-    border-radius: 999px;
-}
+        .promise-card.pos-up:hover {
+            transform: translateY(-32px) scale(1.07);
+        }
 
-.seal-status {
-    font-family: 'Caveat', cursive;
-    font-size: 19px;
-    font-weight: 700;
-    color: #7d57bd;
-}
+        .promise-card.pos-down:hover {
+            transform: translateY(18px) scale(1.07);
+        }
 
-.card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(23px, 3.2vw, 31px);
-    font-weight: 700;
-    color: #241b35;
-    margin-bottom: 6px;
-}
+        .heart-img {
+            width: 135px;
+            height: 135px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(1.18) brightness(1.03);
+            transition: transform 0.25s ease;
+        }
 
-.card-msg {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(20px, 2.7vw, 26px);
-    font-weight: 600;
-    line-height: 1.35;
-    color: #2b223b;
-}
+        .promise-card:hover .heart-img {
+            transform: scale(1.08);
+        }
 
-.footer-actions {
-    margin-top: 28px;
-    width: min(94vw, 660px);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    align-items: center;
-}
+        .promise-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #333;
+            margin-top: 10px;
+        }
 
-.btn-back {
-    padding: 8px 20px;
-    border-radius: 999px;
-    border: 1.5px solid #8a68c4;
-    background: transparent;
-    color: #5d3d94;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 21px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
+        .next-page-btn {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ff6b8b;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 18px rgba(255, 107, 139, 0.35);
+            transition: all 0.25s ease;
+        }
 
-.btn-back:hover {
-    background: #f3ecfc;
-}
+        .next-page-btn:hover {
+            background: #ff4770;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(255, 107, 139, 0.45);
+        }
 
-.btn-go {
-    padding: 10px 28px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(135deg, #8459cc 0%, #6439ad 100%);
-    color: #ffffff;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 23px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(100, 57, 173, 0.32);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+        @media (max-width: 720px) {
+            .title {
+                font-size: 2.6rem;
+            }
 
-.btn-go:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 9px 22px rgba(100, 57, 173, 0.42);
-}
-</style>
+            .promises-container {
+                gap: 28px;
+            }
+
+            .promise-card.pos-up,
+            .promise-card.pos-down {
+                transform: translateY(0);
+            }
+
+            .promise-card:nth-child(2) {
+                transform: translateY(18px);
+            }
+
+            .heart-img {
+                width: 105px;
+                height: 105px;
+            }
+
+            .promise-label {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header class="top-header">
-    <h1 class="script-heading">Promises For You</h1>
-    <p class="sub-note">Chalo, saath chalte hain... aur yeh vaade hamesha yaad rakhenge 💜</p>
-    <p class="hint-text">Tap each promise card to seal it with love.</p>
-</header>
+    <!-- Falling Stars & Emojis Background -->
+    <div class="falling-bg" id="fallingBg" aria-hidden="true"></div>
 
-<main class="cards-wrap">
-    <div class="card-item" onclick="toggleSeal(this, 1)">
-        <div class="card-top">
-            <span class="pill-badge">Promise 1</span>
-            <span class="seal-status" id="seal-1">Tap to accept</span>
+    <div class="content-wrapper">
+        <h1 class="title">My Promises to You</h1>
+        <p class="subtitle">click to see</p>
+
+        <div class="promises-container">
+
+            <div class="promise-card pos-up" onclick="openPromise(1)">
+                <img src="/assets/images/heart1.png" alt="Promise 1" class="heart-img">
+                <span class="promise-label">Promise 1</span>
+            </div>
+
+            <div class="promise-card pos-down" onclick="openPromise(2)">
+                <img src="/assets/images/heart2.png" alt="Promise 2" class="heart-img">
+                <span class="promise-label">Promise 2</span>
+            </div>
+
+            <div class="promise-card pos-up" onclick="openPromise(3)">
+                <img src="/assets/images/heart3.png" alt="Promise 3" class="heart-img">
+                <span class="promise-label">Promise 3</span>
+            </div>
+
         </div>
-        <h2 class="card-title">Hamesha Saath Rehne Ka Vaada</h2>
-        <p class="card-msg">
-            Chahe waqt kaisa bhi ho, main hamesha aapke saath khada rahunga aur kabhi akela mehsoos nahi hone dunga ☺️
-        </p>
+
+        <a href="/birthday-note" class="next-page-btn">Next →</a>
     </div>
 
-    <div class="card-item" onclick="toggleSeal(this, 2)">
-        <div class="card-top">
-            <span class="pill-badge">Promise 2</span>
-            <span class="seal-status" id="seal-2">Tap to accept</span>
-        </div>
-        <h2 class="card-title">Pyari Muskaan Ka Vaada</h2>
-        <p class="card-msg">
-            Meri poori koshish rahegi ki aapki yeh pyari si hasi aur bachpana hamesha aise hi khilta rahe 🌸
-        </p>
-    </div>
+    <script>
+        const fallingBg = document.getElementById("fallingBg");
+        const items = [
+            { glyph: "★", isStar: true },
+            { glyph: "★", isStar: true },
+            { glyph: "🌸", isStar: false },
+            { glyph: "✨", isStar: false },
+            { glyph: "🌷", isStar: false },
+            { glyph: "💖", isStar: false },
+            { glyph: "🫶", isStar: false },
+            { glyph: "🎀", isStar: false },
+            { glyph: "💫", isStar: false },
+            { glyph: "💐", isStar: false }
+        ];
 
-    <div class="card-item" onclick="toggleSeal(this, 3)">
-        <div class="card-top">
-            <span class="pill-badge">Promise 3</span>
-            <span class="seal-status" id="seal-3">Tap to accept</span>
-        </div>
-        <h2 class="card-title">Sunkar Samajhne Ka Vaada</h2>
-        <p class="card-msg">
-            Aapki har baat dhyan se sununga, samjhunga, aur har kadam par aapka haath thaame rakhunga 🫴💜
-        </p>
-    </div>
-</main>
+        const totalParticles = 24;
 
-<div class="footer-actions">
-    <button class="btn-back" onclick="window.location.href='/next'">← Flowers</button>
-    <button class="btn-go" onclick="window.location.href='/cake-surprise'">Aage Chalo →</button>
-    <button class="btn-back" onclick="window.location.href='/birthday-note'">Birthday Note</button>
-</div>
+        for (let i = 0; i < totalParticles; i++) {
+            const pick = items[i % items.length];
+            const el = document.createElement("span");
+            el.className = "falling-item" + (pick.isStar ? " falling-star" : "");
+            el.textContent = pick.glyph;
 
-<script>
-function toggleSeal(cardEl, num) {
-    cardEl.classList.toggle('accepted');
-    const statusEl = document.getElementById(`seal-${num}`);
-    if (cardEl.classList.contains('accepted')) {
-        statusEl.textContent = 'Accepted 💜';
-    } else {
-        statusEl.textContent = 'Tap to accept';
-    }
-}
-</script>
+            const leftPercent = Math.random() * 96;
+            const duration = 7 + Math.random() * 7;
+            const delay = -(Math.random() * duration);
+            const size = pick.isStar
+                ? (1.6 + Math.random() * 1.4).toFixed(2) + "rem"
+                : (1.2 + Math.random() * 0.9).toFixed(2) + "rem";
 
+            el.style.left = leftPercent + "%";
+            el.style.fontSize = size;
+            el.style.animationDuration = duration.toFixed(2) + "s";
+            el.style.animationDelay = delay.toFixed(2) + "s";
+
+            fallingBg.appendChild(el);
+        }
+
+        function openPromise(number) {
+            if (number === 1) {
+                window.location.href = "/promise/1";
+            } else if (number === 2) {
+                window.location.href = "/promise/2";
+            } else if (number === 3) {
+                window.location.href = "/promise/3";
+            }
+        }
+    </script>
 </body>
 </html>
