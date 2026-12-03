@@ -279,5 +279,97 @@
             }
         }
     </script>
+
+    <audio id="bgSong" src="/assets/tera_doon.mpeg" loop preload="auto"></audio>
+
+    <button id="musicToggleBtn" type="button" onclick="toggleSong()" style="
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #d4c6ea;
+      background: rgba(255, 255, 255, 0.94);
+      color: #4f3875;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(78, 58, 108, 0.2);
+      cursor: pointer;
+    ">🎵 Play Song</button>
+
+    <script>
+    (function () {
+      const audio = document.getElementById("bgSong");
+      const btn = document.getElementById("musicToggleBtn");
+      const STORAGE_KEY = "bw_song_time_v1";
+      const MUTED_KEY = "bw_song_muted_v1";
+
+      function updateBtnText() {
+        btn.textContent = !audio.paused ? "🔊 Pause Song" : "🎵 Play Song";
+      }
+
+      function saveProgress() {
+        if (!isNaN(audio.currentTime)) {
+          sessionStorage.setItem(STORAGE_KEY, String(audio.currentTime));
+        }
+      }
+
+      window.toggleSong = function () {
+        if (audio.paused) {
+          sessionStorage.setItem(MUTED_KEY, "0");
+          audio.play().then(updateBtnText).catch(() => {});
+        } else {
+          sessionStorage.setItem(MUTED_KEY, "1");
+          audio.pause();
+          updateBtnText();
+        }
+      };
+
+      audio.addEventListener("loadedmetadata", () => {
+        const savedTime = parseFloat(sessionStorage.getItem(STORAGE_KEY) || "0");
+        if (savedTime > 0 && savedTime < audio.duration) {
+          audio.currentTime = savedTime;
+        }
+      });
+
+      audio.addEventListener("timeupdate", saveProgress);
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const isMuted = sessionStorage.getItem(MUTED_KEY) === "1";
+        if (!isMuted) {
+          audio.play().then(updateBtnText).catch(updateBtnText);
+        } else {
+          updateBtnText();
+        }
+      });
+
+      document.addEventListener("click", function unlockOnce() {
+        const isMuted = sessionStorage.getItem(MUTED_KEY) === "1";
+        if (!isMuted && audio.paused) {
+          audio.play().then(updateBtnText).catch(() => {});
+        }
+        document.removeEventListener("click", unlockOnce);
+      }, { once: true });
+
+      window.addEventListener("pagehide", () => {
+        saveProgress();
+        audio.pause();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          saveProgress();
+          audio.pause();
+        } else {
+          const isMuted = sessionStorage.getItem(MUTED_KEY) === "1";
+          if (!isMuted) {
+            audio.play().then(updateBtnText).catch(updateBtnText);
+          }
+        }
+      });
+    })();
+    </script>
 </body>
 </html>
